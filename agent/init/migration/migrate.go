@@ -74,6 +74,8 @@ func InitAgentDB() {
 		migrations.NormalizeAgentAccountVerifiedStatus,
 		migrations.NormalizeOllamaAccountAPIType,
 		migrations.RewriteOpenclawBundledCaddyfile,
+		migrations.AddHostTable,
+		migrations.AddAITerminalSettings,
 	})
 	if err := m.Migrate(); err != nil {
 		global.LOG.Error(err)
